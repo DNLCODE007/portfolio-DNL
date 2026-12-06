@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060a18">
+  <meta name="description" content="DNLCode — concepts de design web, interfaces modernes et expériences numériques.">
+  <title>DNLCode — Design & développement web</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas class="space-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="site-logo" href="#accueil" aria-label="DNLCode, accueil">
+      <img src="logo_cercle.png" alt="">
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#projets">Projets</a>
+      <a href="#experience" aria-label="Expérience professionnelle"><span class="nav-label-full">Expérience professionnelle</span><span class="nav-label-short" aria-hidden="true">Expérience</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="accueil">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>DNLCode <span class="eyebrow-separator">/</span> création web</p>
+        <h1>Des idées qui prennent <span>vie sur le web.</span></h1>
+        <p class="hero-intro">Des interfaces modernes, une identité visuelle forte et des expériences numériques pensées dans les moindres détails.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projets">Explorer les projets <span aria-hidden="true">↘</span></a>
+          <a class="button button-secondary" href="#contact">Parlons de votre idée <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-notes" aria-label="Principes de création">
+          <span><i>01</i> Design soigné</span>
+          <span><i>02</i> Adapté au mobile</span>
+          <span><i>03</i> Interactions fluides</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Identité visuelle DNLCode" data-reveal>
+        <span class="visual-orbit visual-orbit-one"></span>
+        <span class="visual-orbit visual-orbit-two"></span>
+        <div class="visual-glow"></div>
+        <img class="hero-wordmark" src="logo_rectangle.png" alt="Logo DNLCode">
+        <div class="floating-note note-top"><span class="note-icon">✦</span> Une idée, une identité</div>
+        <div class="floating-note note-bottom"><span class="note-dot"></span> HTML · CSS · JavaScript</div>
+      </div>
+    </section>
+
+    <section class="content-section projects-section section-shell" id="projets">
+      <div class="section-heading section-heading-row" data-reveal>
+        <div>
+          <p class="eyebrow">02 <span class="eyebrow-separator">/</span> Sélection</p>
+          <h2>Des concepts <span>à explorer.</span></h2>
+        </div>
+        <p>Trois pistes créatives présentées comme projets démo — une base pour imaginer la suite.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card" data-reveal>
+          <div class="project-preview preview-restaurant" aria-hidden="true">
+            <div class="preview-browser"><span class="browser-dots">● ● ●</span></div>
+            <div class="restaurant-layout">
+              <div class="restaurant-topbar"><b>LA TABLE <span>VERTE</span></b><span>La carte&nbsp;&nbsp; Notre histoire&nbsp;&nbsp; Réserver</span></div>
+              <div class="restaurant-hero">
+                <div class="restaurant-copy">
+                  <span class="mock-kicker">CUISINE DE SAISON · PARIS</span>
+                  <strong>Le goût du<br><em>bon moment.</em></strong>
+                  <small>Des produits locaux, une cuisine sincère.</small>
+                  <b class="restaurant-cta">Réserver une table&nbsp; ↗</b>
+                </div>
+                <svg class="restaurant-dish" viewBox="0 0 180 160">
+                  <circle cx="90" cy="82" r="67" fill="#f3e7d2"/>
+                  <circle cx="90" cy="82" r="56" fill="#fffaf0"/>
+                  <circle cx="90" cy="82" r="43" fill="#e7d7bb"/>
+                  <path d="M56 77c11-22 44-27 66-6-11 5-15 17-28 21-14 5-26-1-38-15Z" fill="#73945e"/>
+                  <path d="M59 83c17-17 42-16 58 2-17 17-42 17-58-2Z" fill="#9eb778"/>
+                  <path d="M69 62c8 2 13 10 12 18-9 2-16-3-18-11 1-3 3-5 6-7Zm38 26c8-1 14 4 15 11-7 6-16 4-20-2 0-4 2-7 5-9Z" fill="#3c654a"/>
+                  <circle cx="84" cy="91" r="7" fill="#d87955"/>
+                  <circle cx="107" cy="70" r="6" fill="#e5aa5b"/>
+                  <circle cx="72" cy="78" r="4" fill="#f0c77b"/>
+                  <path d="M76 102c9-7 20-8 29-3" fill="none" stroke="#fff5df" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="restaurant-footer"><span>FAIT MAISON · PRODUITS FRAIS</span><span>Menu de saison&nbsp; ✳</span></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta"><span>Concept démo</span><span>01 — Restaurant</span></div>
+            <h3>La Table Verte</h3>
+            <p>Un restaurant de saison qui met en valeur les producteurs locaux et la cuisine maison.</p>
+            <div class="tag-list"><span>Restauration</span><span>Réservation</span></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-reveal>
+          <div class="project-preview preview-climate" aria-hidden="true">
+            <div class="preview-browser"><span class="browser-dots">● ● ●</span></div>
+            <div class="climate-layout">
+              <div class="climate-topbar"><b>DEMAIN<span>ENSEMBLE</span></b><span>Comprendre&nbsp;&nbsp; Agir&nbsp;&nbsp; Participer</span></div>
+              <div class="climate-hero">
+                <div class="climate-copy">
+                  <span class="mock-kicker">LE CLIMAT NOUS CONCERNE TOUS</span>
+                  <strong>Le futur<br>se construit <em>ici.</em></strong>
+                  <small>Des gestes locaux. Un impact collectif.</small>
+                  <b class="climate-cta">Découvrir comment agir&nbsp; →</b>
+                </div>
+                <svg class="climate-earth" viewBox="0 0 160 160">
+                  <defs><radialGradient id="earth-fill" cx="32%" cy="28%"><stop stop-color="#b9df9d"/><stop offset="1" stop-color="#3b8f79"/></radialGradient></defs>
+                  <circle cx="80" cy="80" r="60" fill="url(#earth-fill)"/>
+                  <path d="M43 49 58 38l14 5 4 12-10 8-2 13-13 5-9-11-8-4 1-10Zm48-15 12 5 6 11-8 8-10-4-7-10Zm-7 42 17-8 15 7 11 15-8 14-14 3-6 18-14-4-8-15-16-4-3-13 12-11Z" fill="#e0e9bd" opacity=".92"/>
+                  <circle cx="80" cy="80" r="69" fill="none" stroke="#d8e9ae" stroke-opacity=".48"/>
+                  <ellipse cx="80" cy="80" rx="76" ry="29" fill="none" stroke="#c3e69a" stroke-opacity=".55" transform="rotate(-25 80 80)"/>
+                  <circle cx="18" cy="53" r="3" fill="#e8f4cf"/>
+                </svg>
+              </div>
+              <div class="climate-footer"><span>ÉNERGIE · BIODIVERSITÉ · MOBILITÉ</span><span>Chaque action compte&nbsp; ✳</span></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta"><span>Concept démo</span><span>02 — Engagement</span></div>
+            <h3>Demain Ensemble</h3>
+            <p>Une plateforme positive pour comprendre le réchauffement climatique et découvrir des pistes d’action.</p>
+            <div class="tag-list"><span>Climat</span><span>Sensibilisation</span></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-reveal>
+          <div class="project-preview preview-valentine" aria-hidden="true">
+            <div class="preview-browser"><span class="browser-dots">● ● ●</span></div>
+            <div class="valentine-layout">
+              <div class="valentine-topbar"><b>À <span>DEUX</span></b><span>Notre histoire&nbsp;&nbsp; Idées cadeaux&nbsp;&nbsp; Contact</span></div>
+              <div class="valentine-hero">
+                <div class="valentine-copy">
+                  <span class="mock-kicker">14 FÉVRIER · POUR LES CŒURS</span>
+                  <strong>Un peu plus<br><em>de nous.</em></strong>
+                  <small>Les plus beaux moments se créent à deux.</small>
+                  <b class="valentine-cta">Imaginer un moment&nbsp; ♥</b>
+                </div>
+                <svg class="valentine-art" viewBox="0 0 200 160">
+                  <defs>
+                    <linearGradient id="valentine-envelope" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5ec"/><stop offset="1" stop-color="#f1c6b7"/></linearGradient>
+                    <linearGradient id="valentine-heart" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fb8790"/><stop offset="1" stop-color="#d94e70"/></linearGradient>
+                  </defs>
+                  <ellipse cx="102" cy="139" rx="72" ry="9" fill="#351722" opacity=".3"/>
+                  <rect x="34" y="52" width="130" height="82" rx="9" fill="url(#valentine-envelope)" transform="rotate(-7 99 93)"/>
+                  <path d="m39 60 59 44 59-57" fill="none" stroke="#dba99b" stroke-width="2" transform="rotate(-7 99 93)"/>
+                  <path d="M99 100c-8-8-20-17-20-28 0-12 15-16 21-4 7-12 22-8 22 4 0 11-13 21-23 28Z" fill="url(#valentine-heart)"/>
+                  <path d="M149 38c-4-4-10-9-10-14 0-6 8-8 11-2 4-6 11-4 11 2 0 5-6 10-12 14Z" fill="#ffb6a8"/>
+                  <path d="M42 35c-3-3-7-6-7-10 0-5 6-6 8-2 3-4 8-3 8 2 0 4-5 8-9 10Z" fill="#f3a5a0"/>
+                  <circle cx="158" cy="112" r="3" fill="#ffd7c7"/>
+                  <circle cx="49" cy="122" r="2" fill="#ffd7c7"/>
+                </svg>
+              </div>
+              <div class="valentine-footer"><span>PETITES ATTENTIONS · GRANDS SOUVENIRS</span><span>Un cadeau unique&nbsp; ♥</span></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta"><span>Concept démo</span><span>03 — Saint-Valentin</span></div>
+            <h3>À Deux</h3>
+            <p>Un univers romantique pour imaginer une surprise, trouver le cadeau idéal et célébrer les moments partagés.</p>
+            <div class="tag-list"><span>Saint-Valentin</span><span>Idées cadeaux</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="toolkit-section section-shell" id="experience" aria-labelledby="toolkit-title" data-reveal>
+      <div>
+        <p class="eyebrow">03 <span class="eyebrow-separator">/</span> Parcours & compétences</p>
+        <h2 id="toolkit-title">Expérience <span>professionnelle.</span></h2>
+        <p>Technologies et langages que je mobilise dans mes projets, du développement web aux applications multiplateformes.</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <img class="tech-logo" src="assets/tech-logos/html5.svg" alt="" aria-hidden="true">
+          <strong>HTML</strong><small>Structure web</small>
+        </div>
+        <div class="tech-card">
+          <img class="tech-logo" src="assets/tech-logos/css3.svg" alt="" aria-hidden="true">
+          <strong>CSS</strong><small>Styles & responsive</small>
+        </div>
+        <div class="tech-card">
+          <img class="tech-logo" src="assets/tech-logos/javascript.svg" alt="" aria-hidden="true">
+          <strong>JavaScript</strong><small>Développement web</small>
+        </div>
+        <div class="tech-card">
+          <img class="tech-logo" src="assets/tech-logos/nodejs.svg" alt="" aria-hidden="true">
+          <strong>Node.js</strong><small>Développement serveur</small>
+        </div>
+        <div class="tech-card">
+          <img class="tech-logo" src="assets/tech-logos/laravel.svg" alt="" aria-hidden="true">
+          <strong>Laravel</strong><small>Framework PHP</small>
+        </div>
+        <div class="tech-card">
+          <img class="tech-logo" src="assets/tech-logos/php.svg" alt="" aria-hidden="true">
+          <strong>PHP</strong><small>Développement serveur</small>
+        </div>
+        <div class="tech-card">
+          <img class="tech-logo" src="assets/tech-logos/flutter.svg" alt="" aria-hidden="true">
+          <strong>Flutter</strong><small>Applications mobiles</small>
+        </div>
+        <div class="tech-card">
+          <img class="tech-logo" src="assets/tech-logos/java.svg" alt="" aria-hidden="true">
+          <strong>Java</strong><small>Développement logiciel</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-shell" id="contact">
+      <div class="contact-card" data-reveal>
+        <div class="contact-copy">
+          <p class="eyebrow">04 <span class="eyebrow-separator">/</span> Et maintenant ?</p>
+          <h2>Une idée en tête ?<br><span>Imaginons la suite.</span></h2>
+          <p>Retrouve-moi sur mes réseaux ou contacte-moi directement par e-mail ou WhatsApp.</p>
+        </div>
+        <div class="contact-links" aria-label="Mes coordonnées et réseaux sociaux">
+          <a class="contact-method" href="mailto:zlangboba01@gmail.com">
+            <span class="contact-method-icon contact-icon-email" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <span class="contact-link-copy"><strong>E-mail</strong><small>zlangboba01@gmail.com</small></span>
+          </a>
+          <a class="contact-method" href="https://wa.me/2250596395757" target="_blank" rel="noopener noreferrer">
+            <span class="contact-method-icon contact-icon-whatsapp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+            <span class="contact-link-copy"><strong>WhatsApp</strong><small>+225 059 63 95 757</small></span>
+          </a>
+          <a class="contact-method" href="https://www.linkedin.com/in/ange-daniel-d%C3%A9sir%C3%A9-boba-133720454" target="_blank" rel="noopener noreferrer">
+            <span class="contact-method-icon social-icon social-icon-linkedin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0Z"/></svg></span>
+            <span class="contact-link-copy"><strong>LinkedIn</strong><small>Voir mon profil professionnel</small></span>
+          </a>
+          <a class="contact-method" href="https://www.tiktok.com/@dany.loverboy?_r=1&amp;_t=ZS-9C0d9OuEmhO" target="_blank" rel="noopener noreferrer">
+            <span class="contact-method-icon social-icon social-icon-tiktok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.04 1.72 4.15 1.1 1.14 2.65 1.66 4.18 1.83v4c-1.43-.05-2.86-.35-4.18-.96-.58-.25-1.13-.58-1.67-.92-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.8-1.36 3.94-1.32 1.9-3.62 3.14-5.94 3.18-1.42.08-2.85-.31-4.04-1.1a7.65 7.65 0 0 1-3.42-5.48c-.04-.5-.05-.99-.02-1.48.15-1.6.79-3.14 1.85-4.36 1.21-1.42 2.97-2.33 4.83-2.6.61-.07 1.22-.08 1.83-.05.03 1.46-.04 2.92-.04 4.38-1.05-.35-2.24-.25-3.16.36-.67.43-1.19 1.08-1.46 1.83-.22.53-.15 1.16-.14 1.72.25 1.75 2.13 3.21 3.91 2.89 1.18-.21 2.21-1.02 2.65-2.14.16-.54.2-1.12.19-1.69.03-6.57-.01-13.14.03-19.71z"/></svg></span>
+            <span class="contact-link-copy"><strong>TikTok</strong><small>@dany.loverboy</small></span>
+          </a>
+          <a class="contact-method" href="https://www.instagram.com/dany_loverboy07?fqnt=MWJ0OHljYTY1eXdybw==" target="_blank" rel="noopener noreferrer">
+            <span class="contact-method-icon social-icon social-icon-instagram" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.5" cy="6.8" r="1"/></svg></span>
+            <span class="contact-link-copy"><strong>Instagram</strong><small>@dany_loverboy07</small></span>
+          </a>
+        </div>
+        <img class="contact-logo" src="logo_square.png" alt="Logo carré DNLCode">
+        <span class="contact-orbit" aria-hidden="true"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a class="footer-brand" href="#accueil">
+      <img src="icon.png" alt="">
+      <span>DNLCode <small>Design & développement web</small></span>
+    </a>
+    <p>© <span data-year>2026</span> DNLCode. Concepts démo, idées originales.</p>
+    <a class="back-to-top" href="#accueil">Retour en haut ↑</a>
+  </footer>
+</body>
+</html>
