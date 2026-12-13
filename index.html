@@ -6,21 +6,30 @@
   <meta name="theme-color" content="#060a18">
   <meta name="description" content="DNLCode — concepts de design web, interfaces modernes et expériences numériques.">
   <title>DNLCode — Design & développement web</title>
-  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="icon" type="image/png" href="logo/icon.png">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <canvas class="space-canvas" aria-hidden="true"></canvas>
 
+  <a class="site-logo" href="#accueil" aria-label="DNLCode, accueil">
+    <img src="logo/logo_cercle.png" alt="">
+  </a>
   <header class="site-header">
-    <a class="site-logo" href="#accueil" aria-label="DNLCode, accueil">
-      <img src="logo_cercle.png" alt="">
-    </a>
-    <nav class="site-nav" aria-label="Navigation principale">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-toggle-label">Menu</span>
+      <svg class="menu-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="menu-line menu-line-top" d="M4 7h16" />
+        <path class="menu-line menu-line-middle" d="M4 12h16" />
+        <path class="menu-line menu-line-bottom" d="M4 17h16" />
+      </svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigation principale" hidden>
       <a href="#accueil">Accueil</a>
+      <a href="#qui-suis-je">Qui suis-je ?</a>
       <a href="#projets">Projets</a>
-      <a href="#experience" aria-label="Expérience professionnelle"><span class="nav-label-full">Expérience professionnelle</span><span class="nav-label-short" aria-hidden="true">Expérience</span></a>
+      <a href="#experience">Expérience professionnelle</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -32,13 +41,8 @@
         <h1>Des idées qui prennent <span>vie sur le web.</span></h1>
         <p class="hero-intro">Des interfaces modernes, une identité visuelle forte et des expériences numériques pensées dans les moindres détails.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#projets">Explorer les projets <span aria-hidden="true">↘</span></a>
-          <a class="button button-secondary" href="#contact">Parlons de votre idée <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="hero-notes" aria-label="Principes de création">
-          <span><i>01</i> Design soigné</span>
-          <span><i>02</i> Adapté au mobile</span>
-          <span><i>03</i> Interactions fluides</span>
+          <a class="button button-primary" href="#projets">Explorer les projets</a>
+          <a class="button button-secondary" href="#contact">Parlons de votre idée</a>
         </div>
       </div>
 
@@ -46,16 +50,26 @@
         <span class="visual-orbit visual-orbit-one"></span>
         <span class="visual-orbit visual-orbit-two"></span>
         <div class="visual-glow"></div>
-        <img class="hero-wordmark" src="logo_rectangle.png" alt="Logo DNLCode">
+        <img class="hero-wordmark" src="logo/logo_rectangle.png" alt="Logo DNLCode">
         <div class="floating-note note-top"><span class="note-icon">✦</span> Une idée, une identité</div>
         <div class="floating-note note-bottom"><span class="note-dot"></span> HTML · CSS · JavaScript</div>
+      </div>
+    </section>
+
+    <section class="about-section section-shell" id="qui-suis-je" aria-labelledby="about-title" data-reveal>
+      <img class="about-avatar" src="avatar/avatar_grand.png" alt="Portrait d’Ange Daniel Désiré Boba">
+      <div class="about-copy">
+        <div class="about-heading">
+          <p class="eyebrow">Présentation</p>
+          <h2 id="about-title">Qui suis-je ?</h2>
+        </div>
+        <p>Je m’appelle <strong class="about-name">Ange Daniel Désiré Boba</strong> et je réside à <span class="about-accent">Abengourou</span>. Je suis étudiant en troisième année, spécialité <span class="about-accent-secondary">Développement d’applications et e-Services (DAS)</span>, à l’<span class="about-accent-secondary">Université Virtuelle de Côte d’Ivoire (UVCI)</span>. Titulaire d’un <span class="about-accent">baccalauréat série D</span>, j’ai un niveau satisfaisant en développement <span class="about-accent-secondary">front-end</span>, entre autres. Je peux vous accompagner pour <strong class="about-highlight">concrétiser vos idées numériques</strong>.</p>
       </div>
     </section>
 
     <section class="content-section projects-section section-shell" id="projets">
       <div class="section-heading section-heading-row" data-reveal>
         <div>
-          <p class="eyebrow">02 <span class="eyebrow-separator">/</span> Sélection</p>
           <h2>Des concepts <span>à explorer.</span></h2>
         </div>
         <p>Trois pistes créatives présentées comme projets démo — une base pour imaginer la suite.</p>
@@ -72,7 +86,7 @@
                   <span class="mock-kicker">CUISINE DE SAISON · PARIS</span>
                   <strong>Le goût du<br><em>bon moment.</em></strong>
                   <small>Des produits locaux, une cuisine sincère.</small>
-                  <b class="restaurant-cta">Réserver une table&nbsp; ↗</b>
+                  <b class="restaurant-cta">Réserver une table</b>
                 </div>
                 <svg class="restaurant-dish" viewBox="0 0 180 160">
                   <circle cx="90" cy="82" r="67" fill="#f3e7d2"/>
@@ -108,7 +122,7 @@
                   <span class="mock-kicker">LE CLIMAT NOUS CONCERNE TOUS</span>
                   <strong>Le futur<br>se construit <em>ici.</em></strong>
                   <small>Des gestes locaux. Un impact collectif.</small>
-                  <b class="climate-cta">Découvrir comment agir&nbsp; →</b>
+                  <b class="climate-cta">Découvrir comment agir</b>
                 </div>
                 <svg class="climate-earth" viewBox="0 0 160 160">
                   <defs><radialGradient id="earth-fill" cx="32%" cy="28%"><stop stop-color="#b9df9d"/><stop offset="1" stop-color="#3b8f79"/></radialGradient></defs>
@@ -172,7 +186,6 @@
 
     <section class="toolkit-section section-shell" id="experience" aria-labelledby="toolkit-title" data-reveal>
       <div>
-        <p class="eyebrow">03 <span class="eyebrow-separator">/</span> Parcours & compétences</p>
         <h2 id="toolkit-title">Expérience <span>professionnelle.</span></h2>
         <p>Technologies et langages que je mobilise dans mes projets, du développement web aux applications multiplateformes.</p>
       </div>
@@ -210,12 +223,55 @@
           <strong>Java</strong><small>Développement logiciel</small>
         </div>
       </div>
+      <div class="certification-list" aria-labelledby="certifications-title">
+        <div class="certification-heading">
+          <p class="eyebrow">Formations validées</p>
+          <h3 id="certifications-title">Mes certifications.</h3>
+          <p>Consulte les certificats en cliquant sur leur intitulé.</p>
+        </div>
+        <div class="certification-grid">
+          <a class="certification-card" href="certif/Les_fondamentaux_d_Internet_Certificate.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="certification-provider">MTN Skills Academy</span>
+            <strong>Les fondamentaux d’Internet</strong>
+            <span class="certification-action">Voir le certificat</span>
+          </a>
+          <a class="certification-card" href="certif/Essentiels_num_riques___meille_Certificate.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="certification-provider">MTN Skills Academy</span>
+            <strong>Essentiels numériques</strong>
+            <span class="certification-action">Applications et compétences Internet</span>
+          </a>
+          <a class="certification-card" href="certif/Comp_tences_Internet_pour_une__Certificate.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="certification-provider">MTN Skills Academy</span>
+            <strong>Compétences Internet au quotidien</strong>
+            <span class="certification-action">Voir le certificat</span>
+          </a>
+          <a class="certification-card" href="certif/Coursera%20cert-googledocs.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="certification-provider">Google Cloud · Coursera</span>
+            <strong>Google Docs</strong>
+            <span class="certification-action">Voir le certificat</span>
+          </a>
+          <a class="certification-card" href="certif/Coursera%20cert-gmail.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="certification-provider">Google Cloud · Coursera</span>
+            <strong>Gmail</strong>
+            <span class="certification-action">Voir le certificat</span>
+          </a>
+          <a class="certification-card" href="certif/Coursera%20cert-drive.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="certification-provider">Google Cloud · Coursera</span>
+            <strong>Google Drive</strong>
+            <span class="certification-action">Voir le certificat</span>
+          </a>
+          <a class="certification-card" href="certif/BOBA_Zlanglousseu_DataLiteracy.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="certification-provider">Coursera</span>
+            <strong>Data Literacy</strong>
+            <span class="certification-action">Voir le certificat</span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="contact-section section-shell" id="contact">
       <div class="contact-card" data-reveal>
         <div class="contact-copy">
-          <p class="eyebrow">04 <span class="eyebrow-separator">/</span> Et maintenant ?</p>
           <h2>Une idée en tête ?<br><span>Imaginons la suite.</span></h2>
           <p>Retrouve-moi sur mes réseaux ou contacte-moi directement par e-mail ou WhatsApp.</p>
         </div>
@@ -241,7 +297,7 @@
             <span class="contact-link-copy"><strong>Instagram</strong><small>@dany_loverboy07</small></span>
           </a>
         </div>
-        <img class="contact-logo" src="logo_square.png" alt="Logo carré DNLCode">
+        <img class="contact-logo" src="logo/logo_square.png" alt="Logo carré DNLCode">
         <span class="contact-orbit" aria-hidden="true"></span>
       </div>
     </section>
@@ -249,11 +305,10 @@
 
   <footer class="site-footer section-shell">
     <a class="footer-brand" href="#accueil">
-      <img src="icon.png" alt="">
+      <img src="logo/icon.png" alt="">
       <span>DNLCode <small>Design & développement web</small></span>
     </a>
     <p>© <span data-year>2026</span> DNLCode. Concepts démo, idées originales.</p>
-    <a class="back-to-top" href="#accueil">Retour en haut ↑</a>
   </footer>
 </body>
 </html>

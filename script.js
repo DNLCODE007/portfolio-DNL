@@ -9,6 +9,13 @@
     throw new Error("The site navigation header is missing.");
   }
 
+  const menuToggle = siteHeader.querySelector(".menu-toggle");
+  const siteNav = siteHeader.querySelector(".site-nav");
+  const menuLabel = menuToggle?.querySelector(".menu-toggle-label");
+  if (!(menuToggle instanceof HTMLButtonElement) || !(siteNav instanceof HTMLElement) || !(menuLabel instanceof HTMLElement)) {
+    throw new Error("The site menu controls are missing.");
+  }
+
   const context = canvas.getContext("2d");
   if (!context) {
     throw new Error("Could not initialize the space background canvas.");
@@ -21,10 +28,8 @@
   let stars = [];
   let meteors = [];
   let frame = 0;
-  let headerFrame = 0;
   let lastFrame = 0;
   let nextMeteorAt = 0;
-  let previousScrollY = window.scrollY;
 
   const random = (min, max) => min + Math.random() * (max - min);
 
@@ -154,36 +159,39 @@
     }
   }
 
-  function updateHeaderOnScroll() {
-    const currentScrollY = window.scrollY;
-    const scrollDelta = currentScrollY - previousScrollY;
-
-    if (reducedMotion.matches || currentScrollY < 120 || scrollDelta < -4 || siteHeader.contains(document.activeElement)) {
-      siteHeader.classList.remove("is-hidden");
-    } else if (scrollDelta > 4) {
-      siteHeader.classList.add("is-hidden");
-    }
-
-    previousScrollY = currentScrollY;
-    headerFrame = 0;
+  function setMenuOpen(open) {
+    siteNav.hidden = !open;
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    menuLabel.textContent = open ? "Fermer" : "Menu";
   }
 
-  function onScroll() {
-    if (!headerFrame) {
-      headerFrame = window.requestAnimationFrame(updateHeaderOnScroll);
+  menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+  menuToggle.addEventListener("click", () => setMenuOpen(siteNav.hidden));
+  siteNav.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) {
+      setMenuOpen(false);
     }
-  }
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !siteHeader.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !siteNav.hidden) {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
 
   window.addEventListener("resize", () => {
     resizeCanvas();
     startAnimation();
   });
-  window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", startAnimation);
   reducedMotion.addEventListener("change", () => {
     startAnimation();
-    siteHeader.classList.remove("is-hidden");
-    previousScrollY = window.scrollY;
   });
 
   resizeCanvas();
