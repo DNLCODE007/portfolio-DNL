@@ -166,6 +166,39 @@
     menuLabel.textContent = open ? "Fermer" : "Menu";
   }
 
+  const journeyItems = [...document.querySelectorAll(".journey-item")];
+  let journeyPointerY = null;
+
+  function updateJourneyHighlight() {
+    if (journeyPointerY === null) return;
+
+    let activeIndex = -1;
+    journeyItems.forEach((item, index) => {
+      const marker = item.querySelector(".journey-marker");
+      if (!marker) return;
+
+      if (journeyPointerY >= marker.getBoundingClientRect().top) {
+        activeIndex = index;
+      }
+    });
+
+    journeyItems.forEach((item, index) => {
+      item.classList.toggle("is-pointer-passed", index < activeIndex);
+      item.classList.toggle("is-pointer-active", index === activeIndex);
+    });
+  }
+
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    journeyPointerY = event.clientY;
+    updateJourneyHighlight();
+  });
+  window.addEventListener("scroll", updateJourneyHighlight, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => {
+    journeyPointerY = null;
+    journeyItems.forEach((item) => item.classList.remove("is-pointer-active", "is-pointer-passed"));
+  });
+
   menuToggle.setAttribute("aria-label", "Ouvrir le menu");
   menuToggle.addEventListener("click", () => setMenuOpen(siteNav.hidden));
   siteNav.addEventListener("click", (event) => {

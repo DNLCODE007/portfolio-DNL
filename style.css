@@ -256,6 +256,235 @@ main {
   color: #c3b9ff;
 }
 
+.journey-section {
+  margin-block: clamp(4rem, 8vw, 7rem);
+}
+
+.journey-heading {
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+
+.journey-heading h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+}
+
+.journey-heading > p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.journey-timeline {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.journey-item::after {
+  position: absolute;
+  z-index: 0;
+  top: 1.2rem;
+  bottom: -2.2rem;
+  left: 1.15rem;
+  width: 2px;
+  background: #3a4968;
+  content: "";
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.journey-item:last-child::after {
+  display: none;
+}
+
+.journey-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border: 1px solid rgba(0, 200, 244, 0.55);
+  border-radius: 50%;
+  background: #0a1732;
+  box-shadow: 0 0 18px rgba(0, 200, 244, 0.16);
+  color: #8feaff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: color 0.35s ease, background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.journey-marker::after {
+  position: absolute;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px #58e1ef;
+  content: "";
+  opacity: 0;
+  transform: scale(0.2);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.journey-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(115deg, rgba(12, 24, 50, 0.78), rgba(8, 14, 33, 0.65), rgba(30, 48, 94, 0.7));
+  background-position: 0% 50%;
+  background-size: 200% 100%;
+  transition: color 0.35s ease, background-position 0.55s ease, border-color 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease;
+}
+
+.journey-card::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 25%, rgba(88, 225, 239, 0.17) 46%, rgba(129, 120, 255, 0.16) 54%, transparent 75%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-100%);
+}
+
+.journey-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.journey-item:hover .journey-card,
+.journey-item.is-pointer-active .journey-card {
+  transform: translateX(6px) scale(1.008);
+  border-color: rgba(88, 225, 239, 0.58);
+  background-position: 100% 50%;
+  color: #ffffff;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.2), 0 0 26px rgba(0, 200, 244, 0.14);
+}
+
+.journey-item:hover .journey-card::before,
+.journey-item.is-pointer-active .journey-card::before {
+  animation: journey-shine 0.75s ease-out;
+}
+
+.journey-item:hover .journey-marker,
+.journey-item.is-pointer-active .journey-marker {
+  transform: scale(1.14);
+  border-color: #58e1ef;
+  background: linear-gradient(135deg, #0879b8, #493cc2);
+  color: #ffffff;
+  box-shadow: 0 0 0 5px rgba(0, 200, 244, 0.08), 0 0 26px rgba(0, 200, 244, 0.48);
+}
+
+.journey-item:hover .journey-marker::after,
+.journey-item.is-pointer-active .journey-marker::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.journey-item.is-pointer-passed::after {
+  background: #8178ff;
+  box-shadow: 0 0 10px rgba(129, 120, 255, 0.48);
+}
+
+.journey-item.is-pointer-active::after {
+  background: #58e1ef;
+  box-shadow: 0 0 12px rgba(88, 225, 239, 0.52);
+}
+
+.journey-item.is-pointer-passed .journey-marker {
+  transform: scale(1.08);
+  border-color: #58e1ef;
+  background: linear-gradient(135deg, #00a98f, #0879b8);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(0, 200, 244, 0.07), 0 0 20px rgba(0, 200, 244, 0.32);
+}
+
+.journey-item.is-pointer-passed .journey-marker::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.journey-stage {
+  margin-bottom: 0.35rem;
+  color: #8feaff;
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  transition: color 0.25s ease;
+}
+
+.journey-item:hover .journey-stage,
+.journey-item.is-pointer-active .journey-stage {
+  color: #b7f4ff;
+}
+
+.journey-card h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.45rem;
+  font-size: 1.2rem;
+}
+
+.journey-card > p:last-child {
+  margin-bottom: 0;
+  color: #d6e2f5;
+  transition: color 0.25s ease;
+}
+
+.journey-item:hover .journey-card > p:last-child,
+.journey-item.is-pointer-active .journey-card > p:last-child {
+  color: #f0f7ff;
+}
+
+.journey-current {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid rgba(87, 216, 174, 0.4);
+  border-radius: 999px;
+  background: rgba(87, 216, 174, 0.1);
+  color: #8ce2bf;
+  font-size: 0.68rem;
+  font-weight: 600;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.journey-item:hover .journey-current,
+.journey-item.is-pointer-active .journey-current {
+  border-color: rgba(133, 255, 205, 0.72);
+  background: rgba(87, 216, 174, 0.2);
+  color: #b5ffdf;
+}
+
+@keyframes journey-shine {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
 .hero {
   display: grid;
   min-height: 100vh;
@@ -1583,6 +1812,30 @@ h2 span {
     border-radius: 22px;
   }
 
+  .journey-timeline {
+    gap: 0.75rem;
+  }
+
+  .journey-item {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .journey-item::after {
+    top: 1rem;
+    bottom: -1.75rem;
+    left: 0.95rem;
+  }
+
+  .journey-marker {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .journey-card {
+    padding: 1rem;
+  }
+
   .about-copy {
     display: contents;
   }
@@ -1739,8 +1992,20 @@ h2 span {
   .site-nav a,
   .button,
   .project-card,
+  .journey-marker,
+  .journey-marker::after,
+  .journey-card,
+  .journey-card::before,
+  .journey-stage,
+  .journey-card > p:last-child,
+  .journey-current,
   .has-reveal [data-reveal] {
     transition: none;
+  }
+
+  .journey-item:hover .journey-card::before,
+  .journey-item.is-pointer-active .journey-card::before {
+    animation: none;
   }
 
   .has-reveal [data-reveal] {
